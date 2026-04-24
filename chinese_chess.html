@@ -142,10 +142,10 @@
         .vertical-line:nth-child(18) { left: 350px; }
         .vertical-line:nth-child(19) { left: 400px; }
 
-        /* 楚河汉界 */
+        /* 楚河汉界 - 位于第5条和第6条横线之间 */
         .river {
             position: absolute;
-            top: 225px;
+            top: 200px;
             left: 0;
             right: 0;
             height: 50px;
@@ -157,78 +157,45 @@
             color: #8b4513;
             letter-spacing: 80px;
             pointer-events: none;
+            z-index: 1;
         }
 
         /* 九宫格斜线 */
-        .palace {
+        .palace-line {
             position: absolute;
             width: 2px;
+            height: 142px;
             background: #5d3a1a;
             pointer-events: none;
+            z-index: 1;
         }
 
-        /* 红方九宫斜线 */
-        .palace:nth-child(20) { 
-            top: 350px; 
-            left: 150px; 
-            width: 102px; 
-            height: 102px;
-            background: transparent;
-            border: none;
-        }
-        .palace:nth-child(20)::before {
-            content: '';
-            position: absolute;
+        /* 黑方九宫斜线（上方） */
+        .palace-line.black-palace-1 {
             top: 0;
-            left: 0;
-            width: 144px;
-            height: 2px;
-            background: #5d3a1a;
+            left: 150px;
             transform: rotate(45deg);
             transform-origin: top left;
         }
-        .palace:nth-child(20)::after {
-            content: '';
-            position: absolute;
+        .palace-line.black-palace-2 {
             top: 0;
-            left: 100px;
-            width: 144px;
-            height: 2px;
-            background: #5d3a1a;
+            left: 250px;
             transform: rotate(-45deg);
-            transform-origin: top left;
+            transform-origin: top right;
         }
 
-        /* 黑方九宫斜线 */
-        .palace:nth-child(21) { 
-            top: 0; 
-            left: 150px; 
-            width: 102px; 
-            height: 102px;
-            background: transparent;
-            border: none;
-        }
-        .palace:nth-child(21)::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 144px;
-            height: 2px;
-            background: #5d3a1a;
+        /* 红方九宫斜线（下方） */
+        .palace-line.red-palace-1 {
+            top: 350px;
+            left: 150px;
             transform: rotate(45deg);
             transform-origin: top left;
         }
-        .palace:nth-child(21)::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 100px;
-            width: 144px;
-            height: 2px;
-            background: #5d3a1a;
+        .palace-line.red-palace-2 {
+            top: 350px;
+            left: 250px;
             transform: rotate(-45deg);
-            transform-origin: top left;
+            transform-origin: top right;
         }
 
         /* 交叉点 */
@@ -406,9 +373,12 @@
                     <div class="vertical-line"></div>
                     <div class="vertical-line"></div>
                     
-                    <!-- 九宫格斜线 -->
-                    <div class="palace"></div>
-                    <div class="palace"></div>
+                    <!-- 黑方九宫斜线（上方） -->
+                    <div class="palace-line black-palace-1"></div>
+                    <div class="palace-line black-palace-2"></div>
+                    <!-- 红方九宫斜线（下方） -->
+                    <div class="palace-line red-palace-1"></div>
+                    <div class="palace-line red-palace-2"></div>
                 </div>
                 
                 <div class="river">楚河 汉界</div>
